@@ -1,0 +1,13 @@
+# Reuse the deployed model dependency versions without changing HF Space setup.
+--extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements.txt
+
+# Public-version pins in requirements.txt also accept these exact local CUDA
+# builds. Pin the trio together so pip cannot choose CPU or CUDA 13 wheels.
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+torchaudio==2.11.0+cu128
+
+# Hugging Face normally supplies these; a standalone container must install them.
+gradio[mcp]==6.32.0
+spaces==0.52.1
